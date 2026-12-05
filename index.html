@@ -1,95 +1,279 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>my-html · Android Classic</title>
-  <link rel="stylesheet" href="css/style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Magic Tiles & AeroCrash Arcade</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/candy.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 </head>
 <body>
-  <!-- Android Classic App Bar (Toolbar) -->
-  <header class="android-toolbar">
-    <div class="toolbar-left">
-      <button class="icon-btn" aria-label="Open Navigation Drawer" title="Menu">
-        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
-          <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
-        </svg>
-      </button>
-      <h1 class="toolbar-title">My HTML App</h1>
+  <!-- TOP HEADER & WALLET -->
+  <header class="app-header">
+    <div class="logo-area">
+      <div class="logo-icon"><i class="fa-solid fa-gamepad"></i></div>
+      <div class="logo-texts">
+        <h1>ARCADE<span class="highlight">HUB</span></h1>
+        <p class="subtitle">Magic Tiles & AeroCrash</p>
+      </div>
     </div>
-    <div class="toolbar-right">
-      <button class="icon-btn" aria-label="Search" title="Search">
-        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
-          <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
-        </svg>
-      </button>
-      <button class="icon-btn" aria-label="More options" title="More Options">
-        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
-          <path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/>
-        </svg>
+    
+    <div class="header-actions">
+      <div class="wallet-badge" id="wallet-badge" title="Wallet Balance">
+        <i class="fa-solid fa-coins coin-icon"></i>
+        <span id="header-coins">1,000</span>
+        <button class="btn-bonus" id="btn-daily-bonus" title="Claim Daily Bonus">+🎁</button>
+      </div>
+      <button class="theme-toggle" id="theme-toggle" title="Toggle Theme">
+        <i class="fa-solid fa-moon"></i>
       </button>
     </div>
   </header>
 
-  <!-- Android Classic Tabs / Subheader -->
-  <nav class="android-tabs">
-    <button class="tab-item active">Dashboard</button>
-    <button class="tab-item">Settings</button>
-    <button class="tab-item">About</button>
+  <!-- NAVIGATION TABS -->
+  <nav class="nav-tabs">
+    <button class="tab-btn active" data-tab="tiles-view">
+      <i class="fa-solid fa-music"></i> Magic Tiles
+    </button>
+    <button class="tab-btn" data-tab="game-view">
+      <i class="fa-solid fa-rocket"></i> AeroCrash
+    </button>
+    <button class="tab-btn" data-tab="candy-view">
+      <i class="fa-solid fa-candy-cane"></i> Candy Crush
+    </button>
+    <button class="tab-btn" data-tab="withdraw-view">
+      <i class="fa-solid fa-wallet"></i> Naira Cashout
+    </button>
   </nav>
 
-  <!-- Main Content Area (Material / Classic Android Card layout) -->
-  <main class="android-content">
-    <div class="android-card">
-      <div class="card-header">
-        <span class="card-chip">Activity</span>
-        <h2 class="card-title">Interactive Counter</h2>
-      </div>
-      
-      <div class="card-body">
-        <div class="counter-display">
-          <span class="counter-number" id="count">0</span>
-          <span class="counter-label">Button Taps Recorded</span>
-        </div>
-        <p id="out" class="card-text">Tap the floating or primary action button below to increment the counter.</p>
-      </div>
+  <!-- MAIN APP CONTAINER -->
+  <main class="app-container">
 
-      <div class="card-actions">
-        <button id="btn" class="android-btn primary">
-          <span>Click Me</span>
-        </button>
-        <button id="reset-btn" class="android-btn flat">
-          <span>Reset</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Info Card -->
-    <div class="android-card">
-      <div class="card-header">
-        <h2 class="card-title">System Status</h2>
-      </div>
-      <div class="card-body">
-        <div class="list-item">
-          <div class="list-icon">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+    <!-- VIEW 1: MAGIC TILES GAME -->
+    <section id="tiles-view" class="view-section active">
+      <div class="tiles-game-wrapper">
+        <div class="tiles-header-stats">
+          <div class="stat-box">
+            <span class="stat-label">SCORE</span>
+            <span class="stat-value" id="tiles-score">0</span>
           </div>
-          <div class="list-content">
-            <span class="list-title">App Ready</span>
-            <span class="list-subtitle" id="timestamp">Initialized successfully</span>
+          <div class="stat-box">
+            <span class="stat-label">BEST</span>
+            <span class="stat-value" id="tiles-best">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">COMBO</span>
+            <span class="stat-value" id="tiles-combo">0x</span>
           </div>
         </div>
+
+        <!-- SONG SELECTOR -->
+        <div class="song-selector-card">
+          <label for="song-select"><i class="fa-solid fa-compact-disc"></i> Select Track:</label>
+          <select id="song-select">
+            <option value="beethoven">Beethoven's 5th Symphony (Classic)</option>
+            <option value="twinkle">Twinkle Twinkle Little Star</option>
+            <option value="cyber">Cyberpunk Synthwave Beat</option>
+          </select>
+        </div>
+
+        <!-- TILES CANVAS / BOARD -->
+        <div class="tiles-stage-container" id="tiles-stage-container">
+          <canvas id="tilesCanvas"></canvas>
+          
+          <!-- START / OVERLAY SCREEN -->
+          <div class="tiles-overlay" id="tiles-overlay">
+            <div class="overlay-content">
+              <div class="overlay-icon"><i class="fa-solid fa-music"></i></div>
+              <h2 id="tiles-overlay-title">MAGIC TILES</h2>
+              <p id="tiles-overlay-desc">Tap the black piano tiles as they fall. Don't miss any!</p>
+              <button class="btn-primary-glow" id="btn-start-tiles">
+                <i class="fa-solid fa-play"></i> START PLAYING
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
+
+    <!-- VIEW 2: CANDY CRUSH GAME -->
+    <section id="candy-view" class="view-section">
+      <div class="candy-game-wrapper">
+        <div class="candy-header-stats">
+          <div class="stat-box">
+            <span class="stat-label">SCORE</span>
+            <span class="stat-value" id="candy-score">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">MOVES</span>
+            <span class="stat-value" id="candy-moves">25</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">TARGET</span>
+            <span class="stat-value" id="candy-target">1,500</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">LEVEL</span>
+            <span class="stat-value" id="candy-level">1</span>
+          </div>
+        </div>
+
+        <div class="candy-board-container" id="candy-board-container">
+          <div class="candy-grid" id="candy-grid"></div>
+
+          <!-- OVERLAY SCREEN -->
+          <div class="candy-overlay" id="candy-overlay">
+            <div class="overlay-content">
+              <div class="overlay-icon"><i class="fa-solid fa-candy-cane"></i></div>
+              <h2 id="candy-overlay-title">CANDY CRUSH SAGA</h2>
+              <p id="candy-overlay-desc">Match 3 or more delicious candies to score points and earn coins!</p>
+              <button class="btn-primary-glow" id="btn-start-candy">
+                <i class="fa-solid fa-play"></i> START CRUSHING
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="candy-controls-row">
+          <button class="btn-secondary" id="btn-candy-shuffle">
+            <i class="fa-solid fa-shuffle"></i> Shuffle Board (25 <i class="fa-solid fa-coins"></i>)
+          </button>
+          <button class="btn-secondary" id="btn-candy-restart">
+            <i class="fa-solid fa-rotate-right"></i> Restart Game
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: AEROCRASH GAME -->
+    <section id="game-view" class="view-section">
+      <div class="crash-dashboard">
+        <!-- GAME CANVAS & MULTIPLIER DISPLAY -->
+        <div class="crash-screen">
+          <div class="multiplier-display" id="multiplier-display">
+            <span id="multiplier-value">1.00x</span>
+            <span id="crash-status-text" class="status-waiting">WAITING FOR NEXT ROUND...</span>
+          </div>
+          <canvas id="crashCanvas"></canvas>
+        </div>
+
+        <!-- BETTING CONTROLS -->
+        <div class="crash-controls-panel">
+          <div class="bet-input-group">
+            <div class="input-label-row">
+              <label for="bet-amount">Wager Coins</label>
+              <div class="quick-chips">
+                <button type="button" class="chip-btn" data-val="10">10</button>
+                <button type="button" class="chip-btn" data-val="50">50</button>
+                <button type="button" class="chip-btn" data-val="100">100</button>
+                <button type="button" class="chip-btn" data-val="max">MAX</button>
+              </div>
+            </div>
+            <div class="input-with-icon">
+              <i class="fa-solid fa-coins"></i>
+              <input type="number" id="bet-amount" value="50" min="10" max="10000">
+            </div>
+          </div>
+
+          <div class="bet-input-group">
+            <label for="auto-cashout">Auto Cashout Multiplier</label>
+            <div class="input-with-icon">
+              <i class="fa-solid fa-bolt"></i>
+              <input type="number" id="auto-cashout" value="2.00" step="0.1" min="1.1" max="50">
+            </div>
+          </div>
+
+          <div class="action-buttons-row">
+            <button class="btn-action btn-launch" id="btn-launch">
+              <i class="fa-solid fa-rocket"></i> <span id="launch-btn-text">WAITING ROUND</span>
+            </button>
+            <button class="btn-action btn-cashout hidden" id="btn-cashout">
+              <i class="fa-solid fa-hand-holding-dollar"></i> CASH OUT <span id="cashout-preview">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: NAIRA WITHDRAWAL / SWAP -->
+    <section id="withdraw-view" class="view-section">
+      <div class="withdraw-card">
+        <div class="section-title">
+          <i class="fa-solid fa-building-columns"></i>
+          <h2>Coin to Naira Payout</h2>
+        </div>
+        <p class="section-desc">Convert your arcade winnings into real Nigerian Naira (NGN) deposited directly to your bank account.</p>
+
+        <div class="exchange-rate-banner">
+          <div class="rate-item">
+            <span>Exchange Rate</span>
+            <strong>1 Coin = ₦10</strong>
+          </div>
+          <div class="rate-item">
+            <span>Available Coins</span>
+            <strong id="withdraw-coins-balance">1,000</strong>
+          </div>
+          <div class="rate-item">
+            <span>Naira Value</span>
+            <strong id="withdraw-naira-value" class="highlight-naira">₦10,000</strong>
+          </div>
+        </div>
+
+        <form id="withdraw-form" class="withdraw-form">
+          <div class="form-group">
+            <label for="withdraw-coins">Coins to Redeem</label>
+            <input type="number" id="withdraw-coins" min="100" value="500" required>
+            <small class="form-hint">Minimum redemption: 100 coins (₦1,000)</small>
+          </div>
+
+          <div class="form-group">
+            <label for="bank-name">Select Bank</label>
+            <select id="bank-name" required>
+              <option value="">-- Choose Bank --</option>
+              <option value="Access Bank">Access Bank</option>
+              <option value="GTBank">Guaranty Trust Bank (GTB)</option>
+              <option value="First Bank">First Bank of Nigeria</option>
+              <option value="Zenith Bank">Zenith Bank</option>
+              <option value="UBA">United Bank for Africa (UBA)</option>
+              <option value="Opay">OPay Digital Services</option>
+              <option value="Kuda">Kuda Bank</option>
+              <option value="Moniepoint">Moniepoint MFB</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="account-number">Account Number (10 Digits)</label>
+            <input type="text" id="account-number" maxlength="10" placeholder="0123456789" required pattern="[0-9]{10}">
+          </div>
+
+          <div class="form-group">
+            <label for="account-name">Account Holder Name</label>
+            <input type="text" id="account-name" placeholder="e.g. John Adebayo" required>
+          </div>
+
+          <button type="submit" class="btn-primary-glow btn-withdraw-submit">
+            <i class="fa-solid fa-paper-plane"></i> Withdraw <span id="btn-naira-payout">₦5,000</span>
+          </button>
+        </form>
+
+        <!-- TRANSACTION HISTORY -->
+        <div class="history-section">
+          <h3><i class="fa-solid fa-clock-rotate-left"></i> Payout History</h3>
+          <div class="history-list" id="history-list">
+            <div class="empty-history">No payout requests yet. Win at AeroCrash or Magic Tiles and withdraw!</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
-  <!-- Floating Action Button (FAB) - Classic Material Design -->
-  <button id="fab-btn" class="android-fab" aria-label="Quick Action" title="Quick Add">
-    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
-      <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
-    </svg>
-  </button>
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast"></div>
 
+  <!-- JAVASCRIPT APP -->
   <script src="js/main.js"></script>
 </body>
 </html>
